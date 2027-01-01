@@ -22,3 +22,4 @@ def main() -> None:
     print(f'gpu: {torch.cuda.get_device_name()}')
     print(f'torch: {torch.__version__}, cuda: {torch.version.cuda}')
     print(f'bf16: {"true" if dtype == torch.bfloat16 else "false"}')
+ 
