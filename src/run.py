@@ -42,6 +42,7 @@ def run(method, setup, dtype) -> None:
         "method": method,
         "setup": setup,
         "data_root": str(ROOT.resolve()),
+        "compile_mode": "default",
         "batch_size": BATCH_SIZE,
         "workers": WORKERS,
         "seed": SEED,
@@ -80,7 +81,8 @@ def run(method, setup, dtype) -> None:
     if checkpoint is not None:
         restore_state(checkpoint["state"], model, optimizer, scheduler, generators=generators, scaler=scaler)
         del checkpoint
-        
+    
+    model.compile(mode="default")
     with make_progress() as bar:
         for epoch in range(completed + 1, EPOCHS + 1):
             stats = train_epoch(
