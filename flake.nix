@@ -16,6 +16,7 @@
       packages = [ pkgs.python312 pkgs.uv ];
       UV_PYTHON = "${pkgs.python312}/bin/python3.12";
       UV_PYTHON_DOWNLOADS = "never";
+      TRITON_LIBCUDA_PATH = "/run/opengl-driver/lib";
 
       shellHook = ''
         export LD_LIBRARY_PATH="${libraries}:/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
