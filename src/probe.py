@@ -16,7 +16,7 @@ from src.optimizer import build_optimizer, build_scheduler
 from src.train import make_progress, train_epoch
 
 ROOT = Path.home() / "datasets"
-BATCH_SIZE, WORKERS = 2, 2
+BATCH_SIZE, WORKERS = 32, 2
 DOWNLOAD = False
 FOREACH = None
 
@@ -62,6 +62,7 @@ def probe(method):
     experiment = f"{method}-probe"
     run_id = uuid4().hex[:8]
     
+    model.compile(mode="default")
     torch.cuda.synchronize(device)
     torch.cuda.reset_peak_memory_stats(device)
     started = perf_counter()
